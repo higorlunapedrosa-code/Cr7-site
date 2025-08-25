@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cristiano Ronaldo - Site Mobile</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Roboto',sans-serif;scroll-behavior:smooth;}
+body{background:#f4f4f4;color:#333;transition:background 0.5s,color 0.5s;overflow-x:hidden;}
+body.dark{background:#121212;color:#eee;}
+header{position:fixed;top:0;width:100%;background:#000;color:#fff;padding:15px 0;text-align:center;z-index:1000;backdrop-filter:blur(5px);}
+header.dark{background:#222;}
+header h1{font-size:1.8rem;text-shadow:0 2px 5px rgba(0,0,0,0.5);}
+nav a{color:#fff;margin:0 10px;text-decoration:none;font-weight:700;font-size:0.9rem;}
+nav a:hover{color:#ffd700;}
+.theme-toggle{cursor:pointer;padding:5px 8px;border:1px solid #fff;border-radius:5px;font-size:0.8rem;margin-left:10px;}
+section{min-height:100vh;padding:120px 15px;display:flex;flex-direction:column;justify-content:center;align-items:center;}
+h2{font-size:2rem;margin-bottom:15px;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,0.3);}
+p{font-size:1rem;margin-bottom:15px;text-align:center;line-height:1.4;}
+.timeline{position:relative;padding-left:30px;margin-top:40px;width:90%;}
+.timeline::before{content:'';position:absolute;left:15px;top:0;bottom:0;width:4px;background:#ffd700;}
+.timeline-event{position:relative;margin-bottom:30px;opacity:0;transform:translateX(-50px);transition:all 0.6s ease-out;}
+.timeline-event.active{opacity:1;transform:translateX(0);}
+.timeline-event::before{content:'';position:absolute;left:-25px;top:5px;width:14px;height:14px;background:#ffd700;border-radius:50%;border:2px solid #fff;}
+.slider{position:relative;overflow:hidden;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.3);width:95%;margin:30px auto;}
+.slides{display:flex;transition:transform 0.5s ease-in-out;}
+.slides img{width:100%;flex-shrink:0;border-radius:10px;}
+.slider-buttons{position:absolute;top:50%;width:100%;display:flex;justify-content:space-between;transform:translateY(-50%);}
+.slider-buttons button{background:rgba(0,0,0,0.5);border:none;color:#fff;padding:8px 12px;cursor:pointer;border-radius:50%;font-size:1.2rem;}
+.slider-buttons button:hover{background:rgba(255,215,0,0.8);color:#000;}
+.counters{display:flex;flex-direction:column;align-items:center;margin-top:30px;width:90%;}
+.counter{background:#ffd700;color:#000;padding:15px 20px;margin:10px;border-radius:10px;text-align:center;width:80%;max-width:250px;}
+body.dark .counter{background:#00ffea;color:#000;}
+.counter h3{font-size:2rem;margin-bottom:5px;}
+.counter p{font-size:1rem;font-weight:700;}
+.video-container{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;width:90%;margin:20px auto;}
+.video-container iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:10px;}
+footer{text-align:center;padding:20px;background:#000;color:#fff;}
+footer.dark{background:#222;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>CR7 - Cristiano Ronaldo</h1>
+<nav>
+<a href="#inicio">Início</a>
+<a href="#carreira">Carreira</a>
+<a href="#galeria">Galeria</a>
+<a href="#curiosidades">Curiosidades</a>
+</nav>
+<button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+</header>
+
+<section id="inicio">
+<h2>O Início de uma Lenda</h2>
+<p>Cristiano Ronaldo dos Santos Aveiro nasceu em 5 de fevereiro de 1985, na Madeira, Portugal. Desde jovem mostrou talento extraordinário.</p>
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/8c/Cristiano_Ronaldo_2018.jpg" alt="Cristiano Ronaldo" style="width:200px;border-radius:50%;margin-top:15px;">
+</section>
+
+<section id="carreira">
+<h2>Carreira Profissional</h2>
+<div class="timeline">
+<div class="timeline-event"><h3>Sporting CP</h3><p>Início da carreira, mostrando velocidade e habilidade técnica.</p></div>
+<div class="timeline-event"><h3>Manchester United</h3><p>Títulos na Premier League e Champions League.</p></div>
+<div class="timeline-event"><h3>Real Madrid</h3><p>Maior artilheiro da história do clube, conquistou 4 Champions League.</p></div>
+<div class="timeline-event"><h3>Juventus & Retorno</h3><p>Transferido em 2018 para Juventus e voltou ao Manchester United em 2021.</p></div>
+</div>
+</section>
+
+<section id="galeria">
+<h2>Galeria de Momentos</h2>
+<div class="slider">
+<div class="slides">
+<img src="https://upload.wikimedia.org/wikipedia/commons/1/12/Cristiano_Ronaldo_2017.jpg" alt="">
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/CR7_Champions.jpg" alt="">
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Cristiano_Ronaldo_Trophy.jpg" alt="">
+</div>
+<div class="slider-buttons">
+<button onclick="prevSlide()">&#10094;</button>
+<button onclick="nextSlide()">&#10095;</button>
+</div>
+</div>
+
+<div class="video-container">
+<iframe src="https://www.youtube.com/embed/odn5q1A4M_o" allowfullscreen></iframe>
+</div>
+
+<div class="counters">
+<div class="counter"><h3 id="goals">0</h3><p>Gols</p></div>
+<div class="counter"><h3 id="titles">0</h3><p>Títulos</p></div>
+<div class="counter"><h3 id="records">0</h3><p>Recordes</p></div>
+</div>
+</section>
+
+<section id="curiosidades">
+<h2>Curiosidades</h2>
+<p>Ronaldo é conhecido por sua ética de trabalho, disciplina e dedicação. Carisma e referência global do esporte.</p>
+</section>
+
+<footer>
+<p>© 2025 Cristiano Ronaldo - Todos os direitos reservados</p>
+</footer>
+
+<script>
+// Tema
+function toggleTheme(){document.body.classList.toggle('dark');document.querySelectorAll('header,footer').forEach(el=>el.classList.toggle('dark'));}
+
+// Timeline
+const events=document.querySelectorAll('.timeline-event');
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('active');}})},{threshold:0.3});
+events.forEach(event=>observer.observe(event));
+
+// Slider
+const slides=document.querySelector('.slides');const totalSlides=slides.children.length;let index=0;
+function showSlide(i){slides.style.transform=`translateX(-${i*100}%)`;}
+function nextSlide(){index=(index+1)%totalSlides;showSlide(index);}
+function prevSlide(){index=(index-1+totalSlides)%totalSlides;showSlide(index);}
+setInterval(nextSlide,5000);
+
+// Contadores
+function animateCounter(id,target,duration){let start=0;const step=Math.ceil(target/(duration/50));const interval=setInterval(()=>{start+=step;if(start>=target){start=target;clearInterval(interval);}document.getElementById(id).innerText=start;},50);}
+animateCounter('goals',850,2000);
+animateCounter('titles',34,2000);
+animateCounter('records',8,2000);
+</script>
+
+</body>
+</html>
